@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newsflow",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "newsflow",
+      "database_id": "local",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // The first reads the wire, the second deletes workspaces older than a day.
+  "triggers": { "crons": ["7 * * * *", "37 * * * *"] },
+  "vars": { "WIRE_URL": "https://globalvoices.org/feed/" },
+  // Each new workspace writes about twenty rows, and the free plan allows 100,000 a day.
+  "ratelimits": [
+    { "name": "WORKSPACE_LIMIT", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+  ],
+  "env": {
+    // Used by the suite: a feed it controls, and no limit on workspaces.
+    "test": {
+      "vars": { "WIRE_URL": "http://127.0.0.1:3921/feed" },
+      "ratelimits": [
+        {
+          "name": "WORKSPACE_LIMIT",
+          "namespace_id": "1003",
+          "simple": { "limit": 1000000, "period": 60 },
+        },
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "newsflow-test",
+          "database_id": "local-test",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+  },
+}

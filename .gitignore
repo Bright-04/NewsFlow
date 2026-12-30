@@ -136,3 +136,8 @@ develop
 # Suite: the exported v1 app and run reports
 suite/.v1/
 suite/report/
+
+# Cloudflare
+.wrangler/
+worker-configuration.d.ts
+.dev.vars

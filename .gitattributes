@@ -1,1 +1,2 @@
-suite/** text=auto eol=lf
+* text=auto eol=lf
+*.woff2 binary

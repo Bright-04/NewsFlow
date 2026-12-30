@@ -1,6 +1,8 @@
 import { test as base, type Page } from '@playwright/test';
 import { SetupError, type Newsroom } from './newsroom.ts';
+import { target } from './target.ts';
 import { V1Newsroom } from './v1/newsroom.ts';
+import { V2Newsroom } from './v2/newsroom.ts';
 
 export { draft, enter, minutesFromNow, tomorrow, yesterday } from './world.ts';
 
@@ -8,7 +10,7 @@ export const test = base.extend<{ newsroom: Newsroom }>({
   // Playwright reads the fixtures a test needs from this pattern, so it must stay a pattern.
   // eslint-disable-next-line no-empty-pattern
   newsroom: async ({}, use) => {
-    const newsroom = await V1Newsroom.open();
+    const newsroom = target === 'v1' ? await V1Newsroom.open() : new V2Newsroom();
     try {
       await newsroom.reset();
       await use(newsroom);

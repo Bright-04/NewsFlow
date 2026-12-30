@@ -135,6 +135,7 @@ develop
 
 # Suite: the exported v1 app and run reports
 suite/.v1/
+suite/.v2/
 suite/report/
 
 # Cloudflare

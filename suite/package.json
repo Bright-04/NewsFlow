@@ -11,8 +11,10 @@
     "unit": "playwright test --config unit.config.ts",
     "v1:up": "node src/v1/control.ts up",
     "v1:down": "node src/v1/control.ts down",
-    "v1:test": "node src/run.ts test",
-    "v1:record": "node src/run.ts record"
+    "v1:test": "node src/run.ts v1 test",
+    "v1:record": "node src/run.ts v1 record",
+    "v2:test": "node src/run.ts v2 test",
+    "v2:record": "node src/run.ts v2 record"
   },
   "devDependencies": {
     "@playwright/test": "1.66",

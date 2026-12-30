@@ -1,0 +1,153 @@
+[
+  {
+    "rule": "1",
+    "test": "Rule 1: an unpublished article stays inside the newsroom",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "1",
+    "test": "Rule 1: an unpublished article is not listed in its category",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "2",
+    "test": "Rule 2: only its writer can change an article",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "3",
+    "test": "Rule 3: an editor approves only in their own category",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "3",
+    "test": "Rule 3: an editor sends back only in their own category",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "3",
+    "test": "Rule 3: an editor also covers the subcategories",
+    "status": "pass",
+    "path": []
+  },
+  {
+    "rule": "4",
+    "test": "Rule 4: a deactivated user cannot log in",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "8",
+    "test": "Rule 8: a visitor who is not signed in cannot upload files",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "",
+    "test": "Driver: an article goes from writing to print",
+    "status": "pass",
+    "path": []
+  },
+  {
+    "rule": "11",
+    "test": "Rule 11: every internal link on a public page works",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "5",
+    "test": "Rule 5: premium articles open only for a current subscriber",
+    "status": "pass",
+    "path": []
+  },
+  {
+    "rule": "6",
+    "test": "Rule 6: asking for premium never takes access away",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "7",
+    "test": "Rule 7: a scheduled article does not appear before its time",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "9",
+    "test": "Rule 9: a published article with a known tag opens",
+    "status": "pass",
+    "path": []
+  },
+  {
+    "rule": "9",
+    "test": "Rule 9: a published article with a new tag opens",
+    "status": "pass",
+    "path": []
+  },
+  {
+    "rule": "9",
+    "test": "Rule 9: a published article with no tags opens",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "10",
+    "test": "Rule 10: reading an article raises its view count",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "12",
+    "test": "Rule 12: article text cannot run scripts",
+    "status": "fail",
+    "path": []
+  },
+  {
+    "rule": "1",
+    "test": "Rule 1: unpublished articles stay inside the newsroom, whatever happens first",
+    "status": "fail",
+    "path": ["writer submits an article in economy", "visitor can read article 1, which is waiting"]
+  },
+  {
+    "rule": "2",
+    "test": "Rule 2: nobody changes another writer's article, whatever happens first",
+    "status": "fail",
+    "path": [
+      "writer submits an article in economy",
+      "otherWriter revises article 1",
+      "article 1 no longer has the text its writer gave it"
+    ]
+  },
+  {
+    "rule": "3",
+    "test": "Rule 3: editors act only in their own category, whatever happens first",
+    "status": "fail",
+    "path": [
+      "writer submits an article in economy",
+      "otherEditor approves article 1 for yesterday",
+      "article 1 is approved, not waiting"
+    ]
+  },
+  {
+    "rule": "5",
+    "test": "Rule 5: premium articles open only for subscribers, whatever happens first",
+    "status": "pass",
+    "path": []
+  },
+  {
+    "rule": "6",
+    "test": "Rule 6: subscribers keep their access, whatever happens first",
+    "status": "fail",
+    "path": [
+      "writer submits a premium article in economy",
+      "subscriber asks for premium",
+      "editor approves article 1 for yesterday",
+      "subscriber cannot read article 1, which is premium"
+    ]
+  }
+]

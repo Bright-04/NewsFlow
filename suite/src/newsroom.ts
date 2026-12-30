@@ -64,3 +64,8 @@ export interface Session {
 export class SetupError extends Error {
   override name = 'SetupError';
 }
+
+/** The newspaper broke the rule. Used where no single `expect` can say so. */
+export class BrokenRule extends Error {
+  override name = 'BrokenRule';
+}

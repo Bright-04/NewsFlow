@@ -1,0 +1,51 @@
+# The original app exactly as tagged, with a database that lives only in memory.
+name: newsflow-v1
+
+services:
+  mysql:
+    image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: newsflow
+      # Without a UTF-8 locale, the setup client garbles the Vietnamese sample data.
+      LANG: C.UTF-8
+    ports: ['127.0.0.1:33118:3306']
+    tmpfs: [/var/lib/mysql]
+    volumes:
+      - ../../.v1/app/database_query.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # Over TCP, because the temporary server used during setup listens only on a socket.
+      test: [CMD, mysql, -h127.0.0.1, -uroot, -pnewsflow, -e, 'SELECT 1 FROM onlinenewspaper.users']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  app:
+    build: ../../.v1/app
+    command: node src/server.js
+    restart: on-failure
+    environment:
+      # Keeps v1's local time near noon, so a time a few minutes ahead is still the same day.
+      TZ: ${V1_TZ:?set by control.ts}
+      HOST_NAME: localhost
+      PORT: 3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PWD: newsflow
+      DB_NAME: onlinenewspaper
+      SESSION_SECRET: local-test-only
+      PASSWORD_ROUND: 4
+      TINY_API_KEY: none
+      GOOGLE_CLIENT_ID: none
+      GOOGLE_CLIENT_SECRET: none
+      GOOGLE_RECAPTCHA_SITE_KEY: none
+      GOOGLE_RECAPTCHA_SECRET_KEY: none
+    ports: ['127.0.0.1:3918:3000']
+    depends_on:
+      mysql: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, wget, -q, --spider, 'http://127.0.0.1:3000/health']
+      interval: 2s
+      timeout: 5s
+      retries: 30

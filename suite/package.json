@@ -1,0 +1,27 @@
+{
+  "name": "newsflow-suite",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "check": "prettier --check . && tsc",
+    "format": "prettier --write .",
+    "unit": "playwright test --config unit.config.ts",
+    "v1:up": "node src/v1/control.ts up",
+    "v1:down": "node src/v1/control.ts down",
+    "v1:test": "node src/run.ts test",
+    "v1:record": "node src/run.ts record"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66",
+    "@types/node": "^22.20.8",
+    "bcryptjs": "^3.0.3",
+    "fast-check": "^5.0.1",
+    "mysql2": "^3.27.0",
+    "node-html-parser": "^9.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
